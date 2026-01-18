@@ -2,7 +2,6 @@
 
 module MyLib (someFunc) where
 
-import Control.Exception (bracket)
 import Control.Monad (void)
 import System.IO (
   BufferMode (LineBuffering),
@@ -20,7 +19,7 @@ import System.Posix.IO (
   fdToHandle,
  )
 import System.Posix.Process (forkProcess, getProcessID, getProcessStatus)
-import System.Posix.Types (Fd, ProcessID)
+import System.Posix.Types (Fd)
 
 -- Convert an FD into a text Handle with sane buffering for line-based IPC.
 fdToTextHandle :: IOMode -> Fd -> IO Handle
